@@ -59,4 +59,3 @@ Created: 30-09-2026
 # Subdomains:
   - dash.opel.org.uk
   - lab.opel.org.uk
-  - mail.opel.org.uk (under construction)
