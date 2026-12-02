@@ -1,4 +1,4 @@
-# OPEL.ORG.UK
+# opel.org.uk
 
 A personal portfolio displaying various links to my profiles and information about me.
 
