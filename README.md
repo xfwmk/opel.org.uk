@@ -12,12 +12,12 @@ Created 30.09.26
   - startpage
 # [languages](https://opel.org.uk/languages/)
   - es
-  - ru
-  - ir
-  - sq
-  - ga
-  - pt
   - fr
+  - ga
+  - ir
+  - pt
+  - ru
+  - sq
 #  [matrix](https://opel.org.uk/matrix/)
   - original
   - binary
