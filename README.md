@@ -34,6 +34,8 @@ Created 30.09.26
   - august
   - thingsshesaid
   - wiegehabt
+  - dontspeak
+  - desperateyouth
     
   [French lyrics](https://opel.org.uk/lyrics/french)
   - amourplastique
