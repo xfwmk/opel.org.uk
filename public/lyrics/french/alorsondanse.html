@@ -1,1 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𖦏 opel | Amour Plastique</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 
+  <style>
+    a,
+    a:hover,
+    a:focus,
+    a:active,
+    a:visited {
+      text-decoration: none;
+    }
+
+    :root {
+      color-scheme: dark;
+      --text: #ffffff;
+      --muted: #888888;
+      --card: #0b0b0b;
+      --grey: #666666;
+      --grey-hover: #999999;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #000000 url("bg.jpg") 
+        center center / cover fixed no-repeat;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 30px 40px 60px;
+    }
+
+    .brand {
+      display: block;
+      width: fit-content;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      opacity: 0.7;
+      text-decoration: none;
+    }
+
+    .lyrics {
+      width: 80%;
+      margin: 0 auto;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      text-align: center;
+      font-size: 24px;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="lyrics">
+[Refrain : Matthieu Reynaud & Adèle Castillon]
+Dans mon esprit tout divague, je me perds dans tes yeux
+Je me noie dans la vague de ton regard amoureux
+Je ne veux que ton âme divagant sur ma peau
+Une fleur, une femme dans ton cœur, Roméo
+Je ne suis que ton ombre, le souffle lancinant
+De nos corps dans le sombre, animés lentement
+
+[Couplet 1 : Adèle Castillon]
+Et la nuit, je pleure des larmes qui coulent le long de mes joues
+Je ne pense à toi que quand le jour sombre, que s'abattent sur moi
+Mes tristes démons, dans l'abîme sans fond
+Aime-moi jusqu'à ce que les roses fanent
+Que nos âmes sombrent dans les limbes profondes
+
+[Pont : Matthieu Reynaud & Adèle Castillon]
+Et la nuit, quand tout est sombre, je te regarde danser
+
+[Couplet 2 : Adèle Castillon]
+Je résonne en baisers, le long de ta poitrine
+Perdue dans l'avalanche de mon cœur égaré
+Qui es-tu ? Où es-tu ?
+Par les pleurs, par les rires de ton ombre effarée
+Je résonne en baisers
+
+[Refrain : Matthieu Reynaud & Adèle Castillon]
+Dans mon esprit tout divague, je me perds dans tes yeux
+Je me noie dans la vague de ton regard amoureux
+Je ne veux que ton âme divagant sur ma peau
+Une fleur, une femme dans ton cœur, Roméo
+Je ne suis que ton ombre, le souffle lancinant
+De nos corps dans le sombre animés lentement
+
+[Pont : Matthieu Reynaud & Adèle Castillon]
+Et la nuit, quand tout est sombre, je te regarde danser
+  </div>
+<script>
+
+const MUSIC_FILE = "amourplastique.mp3"; 
+
+const music = new Audio(MUSIC_FILE);
+music.loop = true;
+music.volume = 0.375;
+
+document.addEventListener("keydown", async (event) => {
+  if (event.key.toLowerCase() === "p" && !event.repeat) {
+    if (music.paused) {
+      try {
+        await music.play();
+      } catch (error) {
+        console.error("Could not play music:", error);
+      }
+    } else {
+      music.pause();
+    }
+  }
+});
+</script>
+</body>
+</html>
