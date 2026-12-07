@@ -1,6 +1,6 @@
 # opel.org.uk
 
-A personal portfolio displaying various links to my profiles and information about me.
+A personal portfolio displaying information about me.
 
 Created 30.09.26
 
