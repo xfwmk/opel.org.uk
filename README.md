@@ -59,7 +59,7 @@ Created 30.09.26
   - сошласума
   - август
   - священнаявойна
-  - superfresh
+  - суперфреш
 
 # Subdomains:
   - dash.opel.org.uk
