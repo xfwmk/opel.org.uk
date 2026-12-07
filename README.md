@@ -42,6 +42,7 @@ Created 30.09.26
   - roi
   - mai
   - dernieredanse
+  - alorsendanse
      
   [Russian lyrics](https://opel.org.uk/lyrics/russian)
   - видноне
