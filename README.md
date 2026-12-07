@@ -41,6 +41,7 @@ Created 30.09.26
   - amourplastique
   - roi
   - mai
+  - dernierdanse
      
   [Russian lyrics](https://opel.org.uk/lyrics/russian)
   - видноне
