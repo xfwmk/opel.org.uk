@@ -10,6 +10,7 @@ Created 30.09.26
   - info
   - 404
   - startpage
+  - highlights
 # [languages](https://opel.org.uk/languages/)
   - es
   - fr
