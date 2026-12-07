@@ -43,7 +43,7 @@ Created 30.09.26
   - mai
   - dernieredanse
   - alorsondanse
-  - ansipalavida
+  - ainsipalavida
      
   [Russian lyrics](https://opel.org.uk/lyrics/russian)
   - видноне
