@@ -25,11 +25,16 @@
       background: #000 url("wall.jpg") center / cover fixed no-repeat;
     }
 
-    .search {
+    .search-container {
+      position: relative;
       transform: translateY(-132px);
+      width: min(100%, 560px);
+    }
+
+    .search {
       display: flex;
       align-items: center;
-      width: min(100%, 560px);
+      width: 100%;
       height: 54px;
       padding: 0 18px;
       background: rgba(15, 15, 15, 0.85);
@@ -85,27 +90,303 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      display: none;
+      overflow: hidden;
+      background: rgba(15, 15, 15, 0.95);
+      border: 1px solid #333;
+      border-radius: 12px;
+      backdrop-filter: blur(16px);
+      z-index: 10;
+    }
+
+    .suggestions.active {
+      display: block;
+    }
+
+    .suggestion {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: #ccc;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .suggestion:hover,
+    .suggestion.selected {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .suggestion svg {
+      width: 16px;
+      height: 16px;
+      stroke: #888;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .suggestion .url {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   </style>
 </head>
 
 <body>
-  <form class="search" action="https://duckduckgo.com/" method="GET" role="search">
-    <input
-      type="search"
-      name="q"
-      placeholder="Search the web..."
-      aria-label="Search DuckDuckGo"
-      autocomplete="off"
-      autofocus
-      required
-    >
 
-    <button type="submit" aria-label="Search">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"></circle>
-        <path d="m20 20-4-4"></path>
-      </svg>
-    </button>
-  </form>
+  <div class="search-container">
+
+    <form class="search" id="searchForm" role="search">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search the web..."
+        aria-label="Search or enter a URL"
+        autocomplete="off"
+        autofocus
+        required
+      >
+
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+      </button>
+
+    </form>
+
+    <div class="suggestions" id="suggestions"></div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const suggestions = document.getElementById("suggestions");
+
+    const STORAGE_KEY = "opel_frequent_urls";
+    const MAX_URLS = 10;
+
+    let selectedIndex = -1;
+
+    function getFrequentUrls() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUrl(url) {
+      let urls = getFrequentUrls();
+
+      const existing = urls.find(item => item.url === url);
+
+      if (existing) {
+        existing.count++;
+      } else {
+        urls.push({
+          url: url,
+          count: 1
+        });
+      }
+
+      urls.sort((a, b) => b.count - a.count);
+
+      urls = urls.slice(0, MAX_URLS);
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(urls));
+    }
+
+    function isUrl(value) {
+      value = value.trim();
+
+      if (/\s/.test(value)) return false;
+
+      return (
+        /^(https?:\/\/|ftp:\/\/)/i.test(value) ||
+        /^(localhost|(\d{1,3}\.){3}\d{1,3})(:\d+)?(\/.*)?$/i.test(value) ||
+        /^([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/.*)?$/i.test(value)
+      );
+    }
+
+    function normalizeUrl(value) {
+      value = value.trim();
+
+      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
+        value = "https://" + value;
+      }
+
+      return value;
+    }
+
+    function validUrl(value) {
+      try {
+        const url = new URL(value);
+        return ["http:", "https:", "ftp:"].includes(url.protocol);
+      } catch {
+        return false;
+      }
+    }
+
+    function navigate(value) {
+      value = value.trim();
+
+      if (!value) return;
+
+      if (isUrl(value)) {
+        const url = normalizeUrl(value);
+
+        if (validUrl(url)) {
+          saveUrl(url);
+          window.location.href = url;
+          return;
+        }
+      }
+
+      window.location.href =
+        "https://duckduckgo.com/?q=" + encodeURIComponent(value);
+    }
+
+    function showSuggestions(value) {
+      suggestions.innerHTML = "";
+      selectedIndex = -1;
+
+      if (!value.trim()) {
+        suggestions.classList.remove("active");
+        return;
+      }
+
+      const matches = getFrequentUrls()
+        .filter(item =>
+          item.url.toLowerCase().includes(value.toLowerCase())
+        )
+        .slice(0, 5);
+
+      if (!matches.length) {
+        suggestions.classList.remove("active");
+        return;
+      }
+
+      matches.forEach((item, index) => {
+        const option = document.createElement("div");
+        option.className = "suggestion";
+
+        const icon = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg"
+        );
+
+        icon.setAttribute("viewBox", "0 0 24 24");
+
+        const circle = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle"
+        );
+
+        circle.setAttribute("cx", "12");
+        circle.setAttribute("cy", "12");
+        circle.setAttribute("r", "9");
+
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path"
+        );
+
+        path.setAttribute("d", "M3 12h18 M12 3a15 15 0 0 1 0 18");
+
+        icon.append(circle, path);
+
+        const text = document.createElement("span");
+        text.className = "url";
+        text.textContent = item.url;
+
+        option.append(icon, text);
+
+        option.addEventListener("click", () => {
+          input.value = item.url;
+          navigate(item.url);
+        });
+
+        suggestions.appendChild(option);
+      });
+
+      suggestions.classList.add("active");
+    }
+
+    input.addEventListener("input", () => {
+      showSuggestions(input.value);
+    });
+
+    input.addEventListener("keydown", event => {
+      const options = suggestions.querySelectorAll(".suggestion");
+
+      if (!suggestions.classList.contains("active")) return;
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+
+        selectedIndex = Math.min(
+          selectedIndex + 1,
+          options.length - 1
+        );
+
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+
+        selectedIndex = Math.max(selectedIndex - 1, -1);
+
+      } else if (event.key === "Tab" && options.length) {
+        if (selectedIndex >= 0) {
+          event.preventDefault();
+          input.value = options[selectedIndex].querySelector(".url").textContent;
+          suggestions.classList.remove("active");
+        }
+
+        return;
+      } else {
+        return;
+      }
+
+      options.forEach((option, index) => {
+        option.classList.toggle(
+          "selected",
+          index === selectedIndex
+        );
+      });
+
+      if (selectedIndex >= 0) {
+        input.value = options[selectedIndex]
+          .querySelector(".url").textContent;
+      }
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      suggestions.classList.remove("active");
+      navigate(input.value);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".search-container")) {
+        suggestions.classList.remove("active");
+      }
+    });
+
+  </script>
+
 </body>
 </html>
+```
