@@ -1,1 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𖦏 opel | Mai</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 
+  <style>
+    a,
+    a:hover,
+    a:focus,
+    a:active,
+    a:visited {
+      text-decoration: none;
+    }
+
+    :root {
+      color-scheme: dark;
+      --text: #ffffff;
+      --muted: #888888;
+      --card: #0b0b0b;
+      --grey: #666666;
+      --grey-hover: #999999;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #000000 url("bg.jpg") 
+        center center / cover fixed no-repeat;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 30px 40px 60px;
+    }
+
+    .brand {
+      display: block;
+      width: fit-content;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      opacity: 0.7;
+      text-decoration: none;
+    }
+
+    .lyrics {
+      width: 80%;
+      margin: 0 auto;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      text-align: center;
+      font-size: 24px;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="lyrics">
+[Couplet 1 : Matthieu Reynaud]
+J'veux vivre et crier
+Marcher longtemps dans les rues
+Observer les gens muets
+Dans la chaleur du soir les bras nus
+
+Me nourrir uniquement de la nuit
+D'ses défauts et d'sa folie
+Puis recommencer deux jours plus tard
+Faire ça toute ma vie
+
+Monter en haut des toits
+Faire des portraits d'mes amis
+Parler à des gens que je connais pas
+Et m'en tirer sans trop d'ennuis
+
+Voilà, c'est ça c'que j'veux
+Des jours avec du soleil et de la pluie
+
+[Refrain : Adèle Castillon]
+Pourrions-nous revenir sur cette histoire ?
+Oui, c'est bon, j'avoue, j'aurais dû te croire
+Et pourrions-nous revenir sur cette histoire ?
+Oui, c'est bon, j'avoue, j'aurais dû te croire
+
+[Couplet 2 : Adèle Castillon]
+M'envoler dans la pluie
+Déchirer mes copies
+Échanger ces regards et pouvoir rentrer très tard
+J'aurais dû sauver le jour pour t'offrir la nuit
+Tes yeux agar agar, essaye, j'ai ma part
+J'aurais pu, j'aurais dû
+Oublier, voir l'été
+Entre tes doigts
+Moi, je les vois
+Les couleurs d'autrefois
+
+[Refrain : Adèle Castillon]
+Pourrions-nous revenir sur cette histoire ?
+Oui, c'est bon, j'avoue, j'aurais dû te croire
+Et pourrions-nous revenir sur cette histoire ?
+Oui, c'est bon, j'avoue, j'aurais dû te croire
+
+[Post-Refrain : Adèle Castillon]
+Hmm hmm hmm, hmm hmm hmm
+Hmm hmm hmm, hmm hmm hmm
+
+[Interlude : Adèle Castillon]
+Hmm hmm hmm, hmm hmm hmm
+Hmm hmm hmm, hmm hmm hmm
+[Refrain : Adèle Castillon]
+Pourrions-nous revenir sur cette histoire
+Oui, c'est bon, j'avoue, j'aurais dû te croire
+Et pourrions-nous revenir sur cette histoire ?
+Oui c'est bon, j'avoue, j'aurais dû te croire et
+
+[Pont : Matthieu Reynaud]
+Pourrions-nous revenir sur cette histoire ?
+C'est bon, j'avoue, j'aurais dû te croire
+
+[Couplet 3 : Matthieu Reynaud & Adèle Castillon]
+J'veux plus écouter, j'veux pas m'poser d'questions
+La nuit dans les soirées j'continuerai à faire le con
+J'veux pas demander, j'veux plus donner raison
+Traitez-nous d'révoltés, on en écrira des chansons !
+
+J'veux plus écouter, j'veux pas me poser de questions
+La nuit dans les soirées j'continuerai à faire le con
+J'veux pas demander, j'veux plus donner raison
+Traitez-nous d'révoltés, on en écrira des chansons !
+
+[Outro : Adèle Castillon]
+Hmm hmm hmm, hmm hmm hmm
+Hmm hmm hmm, hmm hmm hmm
+Hmm hmm hmm, hmm hmm hmm
+Hmm hmm hmm, hmm hmm hmm
+  </div>
+<script>
+
+const MUSIC_FILE = "mai.mp3"; 
+
+const music = new Audio(MUSIC_FILE);
+music.loop = true;
+music.volume = 0.375;
+
+document.addEventListener("keydown", async (event) => {
+  if (event.key.toLowerCase() === "p" && !event.repeat) {
+    if (music.paused) {
+      try {
+        await music.play();
+      } catch (error) {
+        console.error("Could not play music:", error);
+      }
+    } else {
+      music.pause();
+    }
+  }
+});
+</script>
+</body>
+</html>
