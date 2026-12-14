@@ -38,6 +38,7 @@ Created 30.09.26
   - wiegehabt
   - dontspeak
   - desperateyouth
+  - fearless
     
   [French lyrics](https://opel.org.uk/lyrics/french)
   - amourplastique
@@ -64,6 +65,7 @@ Created 30.09.26
   - август
   - священнаявойна
   - суперфреш
+  - boysdontcry
 
 # Subdomains:
   - dash.opel.org.uk
