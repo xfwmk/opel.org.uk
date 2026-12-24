@@ -1,1 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𖦏 opel | Boys Don't Cry</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 
+  <style>
+    a,
+    a:hover,
+    a:focus,
+    a:active,
+    a:visited {
+      text-decoration: none;
+    }
+
+    :root {
+      color-scheme: dark;
+      --text: #ffffff;
+      --muted: #888888;
+      --card: #0b0b0b;
+      --grey: #666666;
+      --grey-hover: #999999;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #000000 url("background.jpg") 
+        center center / cover fixed no-repeat;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--text);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 30px 40px 60px;
+    }
+
+    .brand {
+      display: block;
+      width: fit-content;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      opacity: 0.7;
+      text-decoration: none;
+    }
+
+    .lyrics {
+      width: 80%;
+      margin: 0 auto;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      text-align: center;
+      font-size: 24px;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="lyrics">
+[Интро]
+Э-э-эй
+Пара-пара-па-па
+Весенняя пора-па-па-па
+Boys don't cry
+Вы слушаете «BOYS DON'T CRY»
+Boys don't cry
+Па-па-пара-пара-па-па
+Пара-ра-ра-ра-ра-ра-ра
+
+[Куплет 1]
+Скинул дерьмо, я на банане, покидаю дали
+Лали просится со мной — погнали, полетаем (А-а)
+Я заберу тебя туда, где нас никто не знает (А-а)
+Я заберу тебя подальше — в мир, где нету фальши
+Подари улыбку, солнце светит для нас двоих
+Ты отрада для глаз моих
+Когда ты рядом, мир цветёт другими красками
+С тобой без маски я, девочка, будь ласковой (А-а-а), как этот май
+
+[Припев]
+Boys don't cry (Пи-пупи-пупи, пара-пара, эй, эй)
+Boys don't cry (Bo-bo-bo-bo-bo-bo-bo-boys, эй, эй)
+Boys don't cry (Скипи-дупи-дупи-папу-папа-папа, па, па)
+Boys don't cry (Пара-па-па-па-пара-пара)
+
+[Куплет 2]
+Я сорвал те цветы в парке и дарю тебе
+Моя жизнь намного ярче, чем была, теперь
+Запрети мне вешать нос под ноты сентября
+Я всё равно буду любить тебя
+Пора, весенняя пора
+И нам теперь не до сна, мы гуляем до утра
+Я хочу, чтобы ты знала, малая моя, милая (Милая)
+Меня ты греешь лучами тепла (А-а-а)
+
+[Припев]
+Boys don't cry (Пи-пупи-пупи, пара-пара, эй, эй)
+Boys don't cry (Bo-bo-bo-bo-bo-bo-bo-boys, эй, эй)
+Boys don't cry (Скипи-дупи-дупи-папу-папа-папа, па, па)
+Boys don't cry (Пара-па-па-па-пара-пара)
+
+[Бридж]
+Bo— bo— bo—
+Cry, cry, cry, cry
+Boys do— do— do— don't cry
+Cry, cry, cry, cry-cry-cry-cry-cry
+
+[Припев]
+Boys don't cry (Пи-пупи-пупи, пара-пара, эй, эй)
+Boys don't cry (Bo-bo-bo-bo-bo-bo-bo-boys, эй, эй)
+Boys don't cry (Скипи-дупи-дупи-папу-папа-папа, па, па)
+Boys don't cry (Пара-па-па-па-пара-пара, пара-пара)
+  </div>
+<script>
+
+const MUSIC_FILE = "boysdontcry.mp3"; 
+
+const music = new Audio(MUSIC_FILE);
+music.loop = true;
+music.volume = 0.375;
+
+document.addEventListener("keydown", async (event) => {
+  if (event.key.toLowerCase() === "p" && !event.repeat) {
+    if (music.paused) {
+      try {
+        await music.play();
+      } catch (error) {
+        console.error("Could not play music:", error);
+      }
+    } else {
+      music.pause();
+    }
+  }
+});
+</script>
+</body>
+</html>
